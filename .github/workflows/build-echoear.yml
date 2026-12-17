@@ -721,7 +721,7 @@ jobs:
                       uint8_t* buf = music_media::VideoBuf(p);
                       if (buf != nullptr && u.image != nullptr) {
                           InitDsc(g_vid_dsc[p], buf, music_media::kVideoW, music_media::kVideoH);
-                          lv_image_cache_drop(&g_vid_dsc[p]);
+                          lv_obj_invalidate(u.image);
                           lv_image_set_src(u.image, &g_vid_dsc[p]);
                           lv_obj_remove_flag(u.image, LV_OBJ_FLAG_HIDDEN);
                       }
@@ -907,7 +907,7 @@ jobs:
                   lv_obj_remove_flag(u.spectrum, LV_OBJ_FLAG_HIDDEN);
                   if (music_media::CoverReady().load() && music_media::CoverBuf() != nullptr) {
                       InitDsc(g_cover_dsc, music_media::CoverBuf(), music_media::kCoverW, music_media::kCoverH);
-                      lv_image_cache_drop(&g_cover_dsc);
+                      lv_obj_invalidate(u.image);
                       lv_image_set_src(u.image, &g_cover_dsc);
                       lv_obj_remove_flag(u.image, LV_OBJ_FLAG_HIDDEN);
                   } else {
